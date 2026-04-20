@@ -1,0 +1,29 @@
+
+bbox_pointcloud_node:
+  ros__parameters:
+    depth_topic: '/camera/camera/depth/image_rect_raw' # ROS topic for depth images.
+    color_topic: '/camera/camera/color/image_raw' # ROS topic for color images.
+    pointcloud_topic: '/bbox/pointcloud' # ROS topic for point cloud data.
+    camera_info_topic: '/camera/camera/color/camera_info' # ROS topic for camera info.
+
+    # # OAK-D Simulation topics
+    # depth_topic: '/oakd/rgb/preview/depth' # ROS topic for depth images.
+    # color_topic: '/oakd/rgb/preview/image_raw' # ROS topic for color images.
+    # pointcloud_topic: '/bbox/pointcloud' # ROS topic for point cloud data.
+    # camera_info_topic: '/oakd/rgb/preview/camera_info' # ROS topic for camera info.
+
+    # The number of points to sample from the point cloud for each bounding box
+    num_points: 1024
+
+    # The maximum distance (in meters) from the camera to consider points for sampling
+    max_distance: 50.0
+
+    # The minimum distance (in meters) from the camera to consider points for sampling
+    min_distance: 0.1
+
+    # The size of the voxel grid for downsampling the point cloud (in meters)
+    voxel_size: 0.05
+
+    depth_unit: 'millimeters' # The unit of depth values in the depth images (e.g., 'meters', 'millimeters').
+
+    dense_points: true # Whether to generate a dense point cloud (true) or a sparse one (false) based on the bounding box.
